@@ -1,0 +1,152 @@
+{
+  "id": "hand-bend-relief",
+  "name": "HandBendRelief",
+  "version": "0.0.66",
+  "description": "Cuts relief slots along sketched bend lines so flat sheet metal can be bent by hand, no press brake needed. Rounded, Square, Diamond or Wave slots; thickness measured from the sheet.",
+  "capabilities": [
+    "commands@0.1"
+  ],
+  "runtime": {
+    "module": "hand-bend-relief.wasm",
+    "commands": [
+      "sketch.inspect",
+      "inspect.measure",
+      "model.faces",
+      "sketch.create",
+      "sketch.line",
+      "sketch.slot.overall",
+      "sketch.arc.center_point",
+      "sketch.finish",
+      "solid.extrude",
+      "timeline.group"
+    ],
+    "entries": [
+      {
+        "name": "relief",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Sheet Metal"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "title": "Hand Bend Relief",
+          "x-solidcraft-icon": "icons/hand_bend_relief.svg",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "required": [
+            "lines"
+          ],
+          "properties": {
+            "lines": {
+              "type": "array",
+              "title": "Bend lines",
+              "description": "Straight sketch lines where the sheet will bend, drawn in a sketch on (or parallel to) the sheet's face. Each is dropped straight onto the face under it. Lines may differ in length.",
+              "minItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "sketch_curve"
+                ]
+              }
+            },
+            "profile": {
+              "type": "string",
+              "title": "Slot shape",
+              "description": "Rounded: slots with round ends. Square: rectangles. Diamond: pointed. Wave: an S-shaped cut, its ends turned at 45 degrees, running past both ends of the line.",
+              "default": "rounded",
+              "oneOf": [
+                {
+                  "const": "rounded",
+                  "title": "Rounded",
+                  "x-solidcraft-icon": "icons/rounded.svg"
+                },
+                {
+                  "const": "square",
+                  "title": "Square",
+                  "x-solidcraft-icon": "icons/square.svg"
+                },
+                {
+                  "const": "diamond",
+                  "title": "Diamond",
+                  "x-solidcraft-icon": "icons/diamond.svg"
+                },
+                {
+                  "const": "wave",
+                  "title": "Wave",
+                  "x-solidcraft-icon": "icons/wave.svg"
+                }
+              ]
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Sheet thickness",
+              "description": "0 measures it from the body under the line. The cut always goes through the body's measured thickness.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm"
+            },
+            "bend_angle": {
+              "type": "number",
+              "title": "Bend angle",
+              "description": "Sets the automatic slot depth: about one thickness each side at 90 degrees.",
+              "default": 90,
+              "minimum": 5,
+              "maximum": 175,
+              "unit": "deg"
+            },
+            "slot_length": {
+              "type": "number",
+              "title": "Slot length",
+              "description": "Roughly how long each slot is; it is adjusted so the tabs come out exactly as set. For Wave, the length of the straight middle.",
+              "default": 20,
+              "minimum": 2,
+              "unit": "mm"
+            },
+            "tab_width": {
+              "type": "number",
+              "title": "Tab width",
+              "description": "Material left between slots. 0: 3 mm or one thickness, whichever is more. For Wave, the face-to-face thickness of the strip between two cuts.",
+              "default": 0,
+              "minimum": 0,
+              "unit": "mm"
+            },
+            "num_slots": {
+              "type": "integer",
+              "title": "Number of slots",
+              "description": "0 fits as many as the slot length allows; any other number sets the count and stretches the slots to fit.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 200
+            },
+            "slot_depth": {
+              "type": "number",
+              "title": "Slot depth",
+              "description": "How far each slot reaches either side of the line. 0 works it out from the thickness and bend angle. At most 2 x thickness.",
+              "default": 0,
+              "minimum": 0,
+              "unit": "mm"
+            },
+            "gap": {
+              "type": "number",
+              "title": "Gap (Wave only)",
+              "description": "Wave only: the width of the cut. 0 is half the thickness. Widen it for a laser or waterjet with a wide kerf.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 20,
+              "unit": "mm"
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 5000000000,
+      "memory_mib": 64,
+      "deadline_ms": 30000
+    }
+  }
+}

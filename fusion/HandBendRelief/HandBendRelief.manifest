@@ -1,0 +1,11 @@
+{
+  "autodeskProduct": "FUSION",
+  "type": "addin",
+  "id": "HandBendRelief",
+  "author": "TravisDuane",
+  "description": {"": "Hand-bend relief slots for sheet metal."},
+  "version": "0.0.66",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}
